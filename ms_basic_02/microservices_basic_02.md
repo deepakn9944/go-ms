@@ -175,7 +175,7 @@ Context is like a "control panel" for your Go program. It helps you:
 
 Think of it as a "remote control" that lets you manage and stop background tasks safely.
 
-#### How Context is Implemented (Simple Example)
+#### How Context is Implemented 
 In your code, context is used for graceful shutdown:
 
 ```go
@@ -196,7 +196,7 @@ Logger is like a "diary" or "notebook" for your program. It lets you:
 
 Instead of printing to the screen randomly, you use a logger to keep organized records of your program's life.
 
-#### How Logger is Implemented (Simple Example)
+#### How Logger is Implemented
 In your code, logger is created and used like this:
 
 ```go

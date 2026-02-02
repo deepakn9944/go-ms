@@ -8,7 +8,7 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/deepak/go-ms/ms_basic_01/handlers"
+	"github.com/deepak/go-ms/ms_basic_02/handlers"
 )
 
 func main() {
@@ -40,7 +40,7 @@ func main() {
 	signal.Notify(sigChan, os.Kill)
 
 	sig := <-sigChan
-	l.Println("Recived terminate, graceful shutdown", sig)
+	l.Println("Received terminate, graceful shutdown", sig)
 
 	tc, _ := context.WithTimeout(context.Background(), 30*time.Second)
 	s.Shutdown(tc)
