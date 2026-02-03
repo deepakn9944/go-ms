@@ -12,15 +12,14 @@ import (
 )
 
 func main() {
-	// Create a logger that writes to stdout. The logger prefix helps
-	// identify log lines coming from this service in aggregated logs.
+	/* Create a logger that writes to stdout. The logger prefix helps
+	 identify log lines coming from this service in aggregated logs.*/
 	l := log.New(os.Stdout, "product-api", log.LstdFlags)
 
 	// Create handlers and inject the logger so handlers can log requests
 	ph := handlers.NewProducts(l)
 
 	// Create a new ServeMux and register handlers for routes.
-	// Root (/) is handled by the product handler and /goodbye by the goodbye handler.
 	sm := http.NewServeMux()
 	sm.Handle("/", ph)
 
@@ -50,8 +49,8 @@ func main() {
 	sig := <-sigChan
 	l.Println("Received terminate, graceful shutdown", sig)
 
-	// Create a context with timeout for the shutdown to allow in-flight
-	// requests to complete within 30 seconds before forceful shutdown.
+	/* Create a context with timeout for the shutdown to allow in-flight
+	   requests to complete within 30 seconds before forceful shutdown.*/
 	tc, _ := context.WithTimeout(context.Background(), 30*time.Second)
 	s.Shutdown(tc)
 }
